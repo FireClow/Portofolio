@@ -3,38 +3,38 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fafbfc;
+  --bg: #f7f8fa;
   --surface: #ffffff;
   --surface-2: #f4f7fb;
   --text: #111827;
   --muted: #64748b;
-  --border: #e2e8f0;
+  --border: #e9edf2;
   --accent: #2563eb;
   --accent-soft: #eff6ff;
   --accent-ink: #1d4ed8;
   --inverse: #111827;
   --inverse-text: #f8fafc;
   --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
-  --grid: rgba(15, 23, 42, 0.045);
+  --grid: #e9edf2;
   --hero-pad: 88px;
   --section-pad: 104px;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #080c12;
-  --surface: #101720;
+  --bg: #0b0e12;
+  --surface: #141922;
   --surface-2: #151e29;
   --text: #f8fafc;
   --muted: #94a3b8;
-  --border: #263241;
+  --border: #1b222c;
   --accent: #3b82f6;
   --accent-soft: #172554;
   --accent-ink: #93c5fd;
   --inverse: #3b82f6;
   --inverse-text: #f8fafc;
   --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
-  --grid: rgba(148, 163, 184, 0.06);
+  --grid: #1b222c;
   color-scheme: dark;
 }
 
@@ -252,6 +252,12 @@ body,
   background: var(--surface);
 }
 
+button.btn {
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
 .link-quiet {
   color: var(--muted);
   text-decoration: none;
@@ -263,11 +269,72 @@ body,
   color: var(--text);
 }
 
+button.link-quiet {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.cv-dialog {
+  width: min(22.5rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.cv-dialog::backdrop {
+  background: rgba(11, 14, 18, 0.45);
+}
+
+.cv-dialog-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.cv-dialog-copy {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cv-dialog-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.cv-dialog-actions .btn {
+  width: 100%;
+}
+
+.dark .cv-dialog-actions .btn-secondary {
+  border-color: color-mix(in srgb, var(--text) 22%, var(--border));
+}
+
+.cv-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
   overflow: hidden;
+  isolation: isolate;
   transition:
     transform 240ms ease,
     border-color 240ms ease,
@@ -285,6 +352,50 @@ body,
 
 .card-image {
   transition: transform 280ms ease;
+}
+
+.card-stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-link-surface {
+  isolation: isolate;
+}
+
+.card-actions,
+.card-actions a {
+  position: relative;
+  z-index: 2;
+}
+
+.card:has(.card-stretch:focus-visible) {
+  border-color: var(--accent);
+}
+
+.project-link-surface:has(.card-stretch:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.card-stretch:focus-visible {
+  outline: none;
+}
+
+.project-detail {
+  padding-top: calc(72px + 2.5rem);
+  padding-bottom: var(--section-pad);
+}
+
+#home,
+#about,
+#projects,
+#experience,
+#skills,
+#contact {
+  scroll-margin-top: 88px;
 }
 
 .badge {
@@ -312,6 +423,63 @@ body,
 
 .dark .badge-accent {
   color: var(--accent-ink);
+}
+
+.lang-id {
+  display: none;
+}
+
+html[lang="id"] .lang-en,
+html.locale-id .lang-en {
+  display: none;
+}
+
+html[lang="id"] .lang-id,
+html.locale-id .lang-id {
+  display: inline;
+}
+
+.lang-switcher {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 2px;
+}
+
+.lang-switch {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.lang-switch:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+html:not([lang="id"]):not(.locale-id) .lang-switch-en,
+html[lang="id"] .lang-switch-id,
+html.locale-id .lang-switch-id {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+html:not([lang="id"]):not(.locale-id) .lang-switch-en:hover,
+html[lang="id"] .lang-switch-id:hover,
+html.locale-id .lang-switch-id:hover {
+  background: color-mix(in srgb, var(--text) 8%, var(--surface-2));
 }
 
 .nav-shell {

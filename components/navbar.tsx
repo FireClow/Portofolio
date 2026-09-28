@@ -1,14 +1,22 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { navItems } from "@/lib/content";
+import { navItems, ui } from "@/lib/content";
+import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "./theme-toggle";
+import { Tx } from "./tx";
+import { useLocalized } from "./use-language";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
+  const openMenu = useLocalized(ui.openMenu);
+  const closeMenu = useLocalized(ui.closeMenu);
+  const primaryNav = useLocalized(ui.primaryNav);
+  const mobileNav = useLocalized(ui.mobileNav);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -64,17 +72,17 @@ export function Navbar() {
       }}
     >
       <div className="shell nav-shell flex items-center justify-between gap-4">
-        <a href="#home" className="text-[22px] font-semibold tracking-tight no-underline" style={{ color: "var(--text)" }}>
+        <Link href="/#home" className="text-[22px] font-semibold tracking-tight no-underline" style={{ color: "var(--text)" }}>
           KL
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label={primaryNav}>
           {navItems.map((item) => {
             const isActive = active === item.href;
             return (
               <a
                 key={item.href}
-                href={item.href}
+                href={item.href.startsWith("#") ? `/${item.href}` : item.href}
                 aria-current={isActive ? "true" : undefined}
                 className="text-sm no-underline"
                 style={{
@@ -82,13 +90,14 @@ export function Navbar() {
                   fontWeight: isActive ? 600 : 500,
                 }}
               >
-                {item.label}
+                <Tx text={item.label} />
               </a>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           <button
             type="button"
@@ -96,7 +105,7 @@ export function Navbar() {
             style={{ borderColor: "var(--border)", color: "var(--text)" }}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? closeMenu : openMenu}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
@@ -105,16 +114,16 @@ export function Navbar() {
       </div>
 
       {open ? (
-        <nav id="mobile-nav" className="shell flex flex-col gap-1 pb-5 lg:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="shell flex flex-col gap-1 pb-5 lg:hidden" aria-label={mobileNav}>
           {navItems.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={item.href.startsWith("#") ? `/${item.href}` : item.href}
               className="rounded-lg px-2 py-3 text-base no-underline"
               style={{ color: "var(--text)" }}
               onClick={() => setOpen(false)}
             >
-              {item.label}
+              <Tx text={item.label} />
             </a>
           ))}
         </nav>

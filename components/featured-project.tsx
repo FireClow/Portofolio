@@ -1,15 +1,28 @@
-import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
-import { featuredNotes, featuredProject } from "@/lib/content";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { featuredCopy, featuredNotes, featuredProject } from "@/lib/content";
+import { projectPageCopy } from "@/lib/project-details";
+import { LocalizedImage } from "./localized-image";
+import { Tx } from "./tx";
 
 export function FeaturedProject() {
   return (
-    <article className="grid items-center gap-10 lg:grid-cols-12">
+    <article className="project-link-surface relative grid items-center gap-10 lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <p className="eyebrow">Featured project</p>
-        <h3 className="project-title mt-3">{featuredProject.title}</h3>
+        <p className="eyebrow">
+          <Tx text={featuredCopy.eyebrow} />
+        </p>
+        <h3 className="project-title mt-3">
+          <Link
+            href={`/projects/${featuredProject.slug}`}
+            className="card-stretch no-underline"
+            style={{ color: "inherit" }}
+          >
+            {featuredProject.title}
+          </Link>
+        </h3>
         <p className="mt-4" style={{ color: "var(--muted)" }}>
-          {featuredProject.summary}
+          <Tx text={featuredProject.summary} />
         </p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {featuredProject.stack.map((item) => (
@@ -19,17 +32,25 @@ export function FeaturedProject() {
           ))}
         </ul>
         <div id="sharp-point-case" className="mt-6 border-t pt-5" style={{ borderColor: "var(--border)" }}>
-          <p className="eyebrow">What I worked on</p>
+          <p className="eyebrow">
+            <Tx text={featuredCopy.workedOn} />
+          </p>
           <ul className="mt-3 space-y-2" style={{ color: "var(--muted)" }}>
             {featuredNotes.map((note) => (
-              <li key={note}>{note}</li>
+              <li key={note.en}>
+                <Tx text={note} />
+              </li>
             ))}
           </ul>
         </div>
+        <p className="mt-6 inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "var(--accent-ink)" }}>
+          <Tx text={projectPageCopy.view} />
+          <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+        </p>
         {featuredProject.live ? (
-          <div className="mt-6">
+          <div className="card-actions mt-6 w-fit max-w-full">
             <a className="btn btn-primary" href={featuredProject.live} target="_blank" rel="noreferrer">
-              Visit Website
+              <Tx text={featuredCopy.visit} />
               <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
@@ -38,7 +59,7 @@ export function FeaturedProject() {
 
       <div className="lg:col-span-7">
         <div
-          className="relative aspect-[16/10] overflow-hidden border"
+          className="relative z-0 aspect-[16/10] overflow-hidden border"
           style={{
             borderRadius: 18,
             borderColor: "var(--border)",
@@ -46,12 +67,12 @@ export function FeaturedProject() {
             boxShadow: "var(--shadow)",
           }}
         >
-          <Image
-            src={featuredProject.image ?? "/sharp-point.jpg"}
-            alt={featuredProject.imageAlt ?? ""}
+          <LocalizedImage
+            src={featuredProject.image ?? "/sharp-point.png"}
+            alt={featuredProject.imageAlt ?? { en: "", id: "" }}
             fill
             sizes="(min-width: 1024px) 680px, 100vw"
-            className="object-cover"
+            className="object-contain"
           />
         </div>
       </div>

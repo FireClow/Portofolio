@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { Navbar } from "@/components/navbar";
+import { Tx } from "@/components/tx";
+import { ui } from "@/lib/content";
+import { languageInitScript } from "@/lib/language-script";
 import { themeInitScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -37,10 +40,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={geist.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: languageInitScript }} />
       </head>
       <body>
         <a className="skip-link" href="#main">
-          Skip to content
+          <Tx text={ui.skip} />
         </a>
         <Navbar />
         {children}

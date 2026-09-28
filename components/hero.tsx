@@ -1,6 +1,8 @@
-import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import Image from "next/image";
-import { hero, profile } from "@/lib/content";
+import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { CvDownload } from "@/components/cv-download";
+import { LocalizedImage } from "@/components/localized-image";
+import { Tx } from "@/components/tx";
+import { hero, profile, ui } from "@/lib/content";
 
 export function Hero() {
   return (
@@ -9,17 +11,19 @@ export function Hero() {
       <div className="shell relative">
         <div className="hero-layout">
           <div className="rise" style={{ gridArea: "copy" }}>
-            <p className="eyebrow">{hero.eyebrow}</p>
+            <p className="eyebrow">
+              <Tx text={hero.eyebrow} />
+            </p>
             <h1 id="hero-name" className="display mt-4">
               {profile.firstName}
               <br />
               {profile.lastName}
             </h1>
             <p className="mt-6 max-w-xl text-xl leading-snug font-medium" style={{ letterSpacing: "-0.02em" }}>
-              {hero.headline}
+              <Tx text={hero.headline} />
             </p>
             <p className="mt-4 max-w-xl text-[17px]" style={{ color: "var(--muted)" }}>
-              {hero.summary}
+              <Tx text={hero.summary} />
             </p>
           </div>
 
@@ -34,9 +38,9 @@ export function Hero() {
                   boxShadow: "var(--shadow)",
                 }}
               >
-                <Image
+                <LocalizedImage
                   src="/portrait.jpg"
-                  alt="Kenji Lawrence, photographed outdoors with a city and mountains behind him."
+                  alt={hero.portraitAlt}
                   fill
                   priority
                   sizes="(min-width: 1024px) 420px, 90vw"
@@ -61,32 +65,29 @@ export function Hero() {
           <div className="hero-actions rise" style={{ gridArea: "actions", animationDelay: "120ms" }}>
             <div className="flex flex-wrap gap-3">
               <a className="btn btn-primary" href="#projects">
-                View My Work
+                <Tx text={ui.viewWork} />
                 <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
-              <a className="btn btn-secondary" href={profile.cv} download>
-                <Download size={16} strokeWidth={1.75} aria-hidden="true" />
-                Download CV
-              </a>
+              <CvDownload variant="button" />
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
               <a className="link-quiet inline-flex items-center gap-2" href={profile.github} target="_blank" rel="noreferrer">
                 <Github size={16} strokeWidth={1.75} aria-hidden="true" />
-                GitHub
+                <Tx text={ui.github} />
               </a>
               {profile.linkedin ? (
                 <a className="link-quiet inline-flex items-center gap-2" href={profile.linkedin} target="_blank" rel="noreferrer">
                   <Linkedin size={16} strokeWidth={1.75} aria-hidden="true" />
-                  LinkedIn
+                  <Tx text={ui.linkedin} />
                 </a>
               ) : null}
               <a className="link-quiet inline-flex items-center gap-2" href={`mailto:${profile.email}`}>
                 <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
-                Email
+                <Tx text={ui.email} />
               </a>
               <span className="inline-flex items-center gap-2 text-sm" style={{ color: "var(--muted)" }}>
                 <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: "var(--accent)" }} aria-hidden="true" />
-                {profile.availability}
+                <Tx text={profile.availability} />
               </span>
             </div>
           </div>

@@ -1,0 +1,1 @@
+export const languageInitScript = `(function(){try{var l=localStorage.getItem("portfolio-language");var root=document.documentElement;if(l==="id"){root.lang="id";root.classList.add("locale-id");}else{root.lang="en";root.classList.remove("locale-id");}}catch(e){}})();`;

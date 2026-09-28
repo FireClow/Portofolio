@@ -2,6 +2,8 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ui } from "@/lib/content";
+import { useLocalized } from "./use-language";
 
 type Theme = "light" | "dark";
 
@@ -11,6 +13,9 @@ function currentTheme(): Theme {
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
+  const colorTheme = useLocalized(ui.colorTheme);
+  const lightTheme = useLocalized(ui.lightTheme);
+  const darkTheme = useLocalized(ui.darkTheme);
 
   useEffect(() => {
     setTheme(currentTheme());
@@ -29,12 +34,12 @@ export function ThemeToggle() {
       className="flex h-9 items-center rounded-lg border p-0.5"
       style={{ borderColor: "var(--border)", background: "var(--surface)" }}
       role="group"
-      aria-label="Color theme"
+      aria-label={colorTheme}
     >
       <button
         type="button"
         aria-pressed={theme === "light"}
-        aria-label="Light theme"
+        aria-label={lightTheme}
         onClick={() => apply("light")}
         className="theme-option grid h-8 w-8 cursor-pointer place-items-center rounded-md"
       >
@@ -43,7 +48,7 @@ export function ThemeToggle() {
       <button
         type="button"
         aria-pressed={theme === "dark"}
-        aria-label="Dark theme"
+        aria-label={darkTheme}
         onClick={() => apply("dark")}
         className="theme-option grid h-8 w-8 cursor-pointer place-items-center rounded-md"
       >
