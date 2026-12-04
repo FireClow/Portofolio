@@ -34,6 +34,12 @@ export const projectPageCopy = {
   planned: copy("Planned / Specified", "Direncanakan / Dispesifikasikan"),
   status: copy("Project Status", "Status Project"),
   view: copy("View project", "Lihat project"),
+  problem: copy("The Problem", "Masalah"),
+  solution: copy("The Solution", "Solusi"),
+  features: copy("Core Features", "Fitur Inti"),
+  architecture: copy("Technical Architecture", "Arsitektur Teknis"),
+  challenges: copy("Engineering Challenges", "Tantangan Engineering"),
+  testing: copy("Testing and Quality", "Pengujian dan Kualitas"),
   stackMissing: copy(
     "Technology details to be documented.",
     "Detail teknologi belum didokumentasikan.",
@@ -208,30 +214,43 @@ const details: Record<string, ProjectDetailCopy> = {
   kasira: {
     about: {
       en: [
-        "Kasira is a business management platform from a Venture Creation project. It is in progress and is not a finished product.",
-        "What exists so far is an engineering foundation. Feature specifications are not described here as shipped functionality. There is no public release.",
+        "Kasira is a business management platform for daily operations: sales, checkout, inventory, purchases, expenses, financial reporting, and payment settings.",
+        "The source repository is private.",
       ],
       id: [
-        "Kasira adalah platform manajemen bisnis dari proyek Venture Creation. Proyek ini masih berjalan dan belum menjadi produk yang selesai.",
-        "Yang ada saat ini adalah fondasi engineering. Spesifikasi fitur tidak dijelaskan di sini sebagai fungsionalitas yang sudah dirilis. Belum ada rilis publik.",
+        "Kasira adalah platform manajemen bisnis untuk operasi harian: penjualan, checkout, stok, pembelian, pengeluaran, laporan keuangan, dan pengaturan pembayaran.",
+        "Repositori sumbernya privat.",
       ],
     },
     role: copy(
-      "I am currently developing the platform. Completed product behavior is not claimed beyond that engineering foundation.",
-      "Saya sedang mengembangkan platform ini. Perilaku produk yang sudah selesai tidak diklaim di luar fondasi engineering tersebut.",
+      "I am developing Kasira. It began as a Venture Creation project. The current work includes the Next.js application, Supabase authentication, PostgreSQL operations for sales and stock, Row Level Security, and private file access.",
+      "Saya mengembangkan Kasira. Proyek ini berawal dari Venture Creation. Pekerjaan saat ini mencakup aplikasi Next.js, autentikasi Supabase, operasi PostgreSQL untuk penjualan dan stok, Row Level Security, dan akses berkas privat.",
     ),
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vitest"],
     implemented: {
-      en: ["Engineering foundation, still in progress"],
-      id: ["Fondasi engineering, masih berjalan"],
-    },
-    planned: {
-      en: ["Specified product features are not listed here, and are not claimed as completed work."],
-      id: ["Fitur yang dispesifikasikan tidak dicantumkan di sini, dan tidak diklaim sebagai pekerjaan yang sudah selesai."],
+      en: [
+        "Sales management",
+        "Checkout management",
+        "Inventory management",
+        "Purchase management",
+        "Expense management",
+        "Financial reporting",
+        "Payment settings",
+      ],
+      id: [
+        "Manajemen penjualan",
+        "Manajemen checkout",
+        "Manajemen stok",
+        "Manajemen pembelian",
+        "Manajemen pengeluaran",
+        "Laporan keuangan",
+        "Pengaturan pembayaran",
+      ],
     },
     status: inProgress,
     statusNote: copy(
-      "In progress. Not a finished product, and there is no public release.",
-      "Masih berjalan. Bukan produk yang sudah selesai, dan belum ada rilis publik.",
+      "Actively in development. The source repository is private.",
+      "Masih dikembangkan secara aktif. Repositori sumbernya privat.",
     ),
   },
   gammacube: {
@@ -271,6 +290,121 @@ const details: Record<string, ProjectDetailCopy> = {
     ),
   },
 };
+
+export const kasiraMeta = {
+  title: "Kasira — Business Management Platform | Kenji Lawrence",
+  description:
+    "In-progress business management platform for sales, inventory, purchases, expenses, and financial records. Built with Next.js, Supabase, and PostgreSQL.",
+} as const;
+
+export const kasiraStudy = {
+  eyebrow: copy("Product case study", "Studi kasus produk"),
+  tagline: copy("Know your sales. Understand your profit.", "Ketahui penjualan. Pahami laba."),
+  screenshotCaption: copy(
+    "Homepage from the current build, with the product on a laptop and phone. Figures in the interface are not published business results.",
+    "Beranda dari build saat ini, dengan produk pada laptop dan ponsel. Angka pada antarmuka bukan hasil bisnis yang dipublikasikan.",
+  ),
+  problem: {
+    en: [
+      "Small businesses often record sales, inventory, purchases, expenses, and financial results in separate places.",
+      "A sale is then harder to match with the stock on hand, an expense can be missing from the day's numbers, and profit is not visible from one record.",
+    ],
+    id: [
+      "Usaha kecil sering mencatat penjualan, stok, pembelian, pengeluaran, dan hasil keuangan di tempat yang terpisah.",
+      "Penjualan lalu lebih sulit dicocokkan dengan stok yang ada, pengeluaran bisa luput dari angka hari itu, dan laba tidak terlihat dari satu catatan.",
+    ],
+  },
+  solution: {
+    en: [
+      "Kasira puts those workflows in one platform: sales and checkout, inventory, purchases, expenses, financial reporting, and payment settings.",
+      "Stock changes and financial records are stored in PostgreSQL. Critical operations run through database functions, so a sale and its stock update commit together instead of as separate writes from the browser.",
+    ],
+    id: [
+      "Kasira menempatkan alur itu dalam satu platform: penjualan dan checkout, stok, pembelian, pengeluaran, laporan keuangan, dan pengaturan pembayaran.",
+      "Perubahan stok dan catatan keuangan disimpan di PostgreSQL. Operasi penting berjalan lewat fungsi basis data, sehingga penjualan dan pembaruan stoknya di-commit bersama, bukan sebagai tulisan terpisah dari browser.",
+    ],
+  },
+  featuresNote: copy(
+    "These capabilities are in the current build. Work that exists only as a specification is not listed as a finished feature.",
+    "Kemampuan berikut ada pada build saat ini. Pekerjaan yang baru berupa spesifikasi tidak dicantumkan sebagai fitur yang sudah selesai.",
+  ),
+  architecture: {
+    en: [
+      "The interface is Next.js 16 with React 19, TypeScript, and Tailwind CSS 4. Server Actions call the database operations. People sign in with Supabase, and the business data lives in PostgreSQL.",
+    ],
+    id: [
+      "Antarmukanya adalah Next.js 16 dengan React 19, TypeScript, dan Tailwind CSS 4. Server Actions memanggil operasi basis data. Pengguna masuk lewat Supabase, dan data bisnis berada di PostgreSQL.",
+    ],
+  },
+  steps: [
+    {
+      title: "Next.js",
+      detail: copy(
+        "The screen reads and submits work through Server Actions. The browser does not write business rows directly.",
+        "Layar membaca dan mengirim pekerjaan lewat Server Actions. Browser tidak menulis baris bisnis secara langsung.",
+      ),
+    },
+    {
+      title: "PostgreSQL RPC",
+      detail: copy(
+        "Critical operations, including stock deduction and the financial write that belongs with a sale, run inside PostgreSQL. Inventory movement is recorded with the stock change.",
+        "Operasi penting, termasuk pengurangan stok dan catatan keuangan yang menyertai penjualan, berjalan di dalam PostgreSQL. Pergerakan stok dicatat bersama perubahan stok.",
+      ),
+    },
+    {
+      title: "Supabase",
+      detail: copy(
+        "Authentication identifies the session. Row Level Security limits which business rows that session can read or change. Business files stay in private storage and are opened with signed URLs.",
+        "Autentikasi mengidentifikasi sesi. Row Level Security membatasi baris bisnis yang boleh dibaca atau diubah sesi itu. Berkas bisnis tetap di penyimpanan privat dan dibuka dengan signed URL.",
+      ),
+    },
+  ],
+  challenges: [
+    {
+      title: copy("Concurrent checkout and stock consistency", "Checkout bersamaan dan konsistensi stok"),
+      body: copy(
+        "Two checkouts can request the same units at the same time. Stock is deducted inside a database transaction so the quantity on record matches the sale that was accepted. A concurrency test starts at 5 units and attempts two sales of 4 units simultaneously. Exactly one transaction succeeds.",
+        "Dua checkout dapat meminta unit yang sama pada waktu yang sama. Stok dikurangi di dalam transaksi basis data agar jumlah yang tercatat sesuai dengan penjualan yang diterima. Satu pengujian konkurensi dimulai dari 5 unit dan mencoba dua penjualan 4 unit secara bersamaan. Tepat satu transaksi yang berhasil.",
+      ),
+    },
+    {
+      title: copy("Transaction safety", "Keamanan transaksi"),
+      body: copy(
+        "A sale changes both the financial record and the stock. Those writes are stored in PostgreSQL and commit together, so the money record is not kept without the matching stock movement.",
+        "Satu penjualan mengubah catatan keuangan dan stok. Kedua penulisan disimpan di PostgreSQL dan di-commit bersama, sehingga catatan uang tidak tersimpan tanpa pergerakan stok yang sesuai.",
+      ),
+    },
+    {
+      title: copy("Database-level business logic", "Logika bisnis di basis data"),
+      body: copy(
+        "The rules for those operations live in PostgreSQL RPC. The application asks the database to perform the operation instead of sending a chain of separate updates.",
+        "Aturan untuk operasi itu berada di RPC PostgreSQL. Aplikasi meminta basis data menjalankan operasinya, bukan mengirim serangkaian pembaruan yang terpisah.",
+      ),
+    },
+    {
+      title: copy("Authorization and Row Level Security", "Otorisasi dan Row Level Security"),
+      body: copy(
+        "Kasira is built to hold data for more than one business. Supabase authentication identifies the user, and Row Level Security restricts the rows that user can access. Credentials and policy internals are not published here.",
+        "Kasira dibuat untuk menyimpan data lebih dari satu bisnis. Autentikasi Supabase mengidentifikasi pengguna, dan Row Level Security membatasi baris yang boleh diakses pengguna itu. Kredensial dan isi kebijakan tidak dipublikasikan di sini.",
+      ),
+    },
+    {
+      title: copy("Private documents", "Dokumen privat"),
+      body: copy(
+        "Business files use private Supabase Storage. The application does not publish a public file URL. A file is opened with a signed URL.",
+        "Berkas bisnis memakai Supabase Storage yang privat. Aplikasi tidak menerbitkan URL berkas publik. Berkas dibuka dengan signed URL.",
+      ),
+    },
+  ],
+  testing: {
+    en: [
+      "Automated tests run with Vitest. One stock test sets the starting quantity to 5 and runs two simultaneous sale attempts of 4 units. Exactly one transaction succeeds.",
+    ],
+    id: [
+      "Pengujian otomatis dijalankan dengan Vitest. Satu pengujian stok menetapkan jumlah awal 5 dan menjalankan dua percobaan penjualan 4 unit secara bersamaan. Tepat satu transaksi yang berhasil.",
+    ],
+  },
+} as const;
 
 export const projectSlugs = Object.keys(details);
 

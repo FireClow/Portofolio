@@ -129,8 +129,8 @@ export const projectsIntro = {
   label: copy("Projects", "Proyek"),
   title: copy("Selected work.", "Karya pilihan."),
   lede: copy(
-    "Sharp Point Bali is the main piece: a finished company website. The rest show range across NLP, computer vision, and product work.",
-    "Sharp Point Bali adalah karya utama: website perusahaan yang sudah selesai. Proyek lainnya menunjukkan cakupan di NLP, computer vision, dan pekerjaan produk.",
+    "Sharp Point Bali is the featured company website. The other work covers business software, NLP, computer vision, and product contributions.",
+    "Sharp Point Bali adalah website perusahaan yang menjadi proyek unggulan. Karya lain mencakup perangkat lunak bisnis, NLP, computer vision, dan kontribusi produk.",
   ),
   other: copy("Other projects.", "Proyek lainnya."),
 } as const;
@@ -229,19 +229,19 @@ export const projects: Project[] = [
   {
     slug: "kasira",
     title: "Kasira",
-    category: copy("Product", "Produk"),
+    category: copy("Business Management Platform", "Platform Manajemen Bisnis"),
     summary: copy(
-      "Currently developing a business management platform. It is not a finished product yet.",
-      "Sedang mengembangkan platform manajemen bisnis. Produk ini belum selesai.",
+      "A business management platform for sales, inventory, purchases, expenses, and financial records.",
+      "Platform manajemen bisnis untuk penjualan, stok, pembelian, pengeluaran, dan catatan keuangan.",
     ),
-    stack: [],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vitest"],
     image: "/kasira.png",
     imageAlt: copy(
-      "Kasira dashboard for Kedai Kopi Senja, with sales, expenses, and stock panels.",
-      "Dasbor Kasira untuk Kedai Kopi Senja, dengan panel penjualan, pengeluaran, dan stok.",
+      "Kasira homepage with a laptop and phone showing the product, under a heading about managing a store, stock, and finances.",
+      "Beranda Kasira dengan laptop dan ponsel yang menampilkan produk, di bawah judul tentang mengelola toko, stok, dan keuangan.",
     ),
     imageFit: "contain",
-    status: copy("In Progress", "Dalam pengerjaan"),
+    live: "https://kasira-vc.vercel.app",
   },
 ];
 
